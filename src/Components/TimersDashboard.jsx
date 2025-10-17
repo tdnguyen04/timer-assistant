@@ -2,12 +2,7 @@ import { useRef, useState, useEffect } from "react";
 
 import Timer from "./Timer";
 
-function TimersDashboard() {
-  const [timerInfo, setTimerInfo] = useState({
-    timeLeft: 10,
-    isRunning: true,
-    name: 'Cooking Pasta'
-  })
+function TimersDashboard({timerInfo, setTimerInfo}) {
 
   const intervalIdRef = useRef(null)
 
@@ -39,7 +34,7 @@ function TimersDashboard() {
       console.log('%cEFFECT IS CLEANING UP!', 'color: red; font-weight: bold;');
       clearInterval(intervalIdRef.current)
     }
-  }, [timerInfo.isRunning])
+  }, [timerInfo.isRunning, setTimerInfo])
 
   return (
     <>
